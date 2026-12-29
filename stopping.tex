@@ -1,0 +1,123 @@
+\section{Stopping and threshold choice}\label{sec:stop}\ReaderFocus{cor:cap}
+A procedure may stop early when the answers favour one law strongly.
+To control its expected length we need to bound the expected log
+likelihood ratio per query. The estimates from the previous section
+do this once we rule out unusually large contributions from rare counts.
+\begin{corollary}[Stopping]\label{cor:stop}
+The lower orders of Theorem~\ref{thm:low} hold for expected queries under each hard candidate
+for any almost surely terminating procedure with the stated errors.
+\uses{thm:low,def:pair}\end{corollary}
+\begin{proof}
+We upgrade affinity loss to relative entropy in either direction.
+At each radius discard indices with
+$|k-\lambda|>A(\sqrt{\lambda\log n}+\log n)$.
+Choose the absolute constant $A$ so both discarded masses are at most
+$n^{-40}$ by Chernoff. For $p<n^{-40}$ discard all positive indices
+instead, of mass at most $np$. On retained indices $Q_k/P_k$ lies in
+$[1/2,2]$ for large $n$. Use the two relative estimates in the proof of Lemma~\ref{lem:chi}, from
+the central and mode tilts respectively. For $\lambda\ge\log^5 n$ the retained
+window lies in the central band and the relative estimate there tends
+uniformly to zero. Otherwise $k+\lambda=O(\log^5 n)$ and the polynomial
+factor in the tail estimate costs only powers of $\log n$. For large
+$\lambda$ its inverse cost is bounded unless $k<\lambda/2$, which
+on this window implies $\lambda\le C_A\log n$. Decrease $\eta$ once
+more so the exponential cost there is at most $O(n)$. For bounded
+$\lambda$ the cost is bounded.
+
+For all indices $|\log(P_k/Q_k)|\le C n^2\log(n/p)$.
+Indeed the determinant of each arc Gram matrix of size $h$ is the
+integral of the squared Vandermonde over the $h$-fold Cartesian
+power of the arc, divided by $h!$ with normalized circle measure.
+Restrict each variable to a separate interval of length $cp/h$
+inside a subarc of length $\pi p$, separated by at least $cp/h$.
+Every chord then has length at least $c'p/h$. The same construction
+works on the complement. Thus both determinants (arc and complement)
+are at least $(c'p/h)^{C h^2}$ after decreasing the constant.
+Each Bernoulli outcome probability is at least its success probability
+times its failure probability. Multiplying over modes and blocks bounds
+the probability of any single prescribed pattern from below, proving
+the claim. Consequently the discarded contribution to either directed
+sum of absolute log ratios weighted by its own mass is $O(n^{-20})$,
+also when $p<n^{-40}$ by monotonicity of $p\log(n/p)$ there.
+
+Enrich the observation by flagging discarded counts and revealing them
+exactly. Affinity loss increases by at most a constant times the sum of discarded masses:
+more precisely, for each observed cell with retained masses $a,b$ and
+discarded masses $d,e$, the loss of overlap is at most
+$\sqrt{(a+d)(b+e)}-\sqrt{ab}\le C(d+e)$
+by the retained ratio bound and arithmetic-geometric mean.
+On retained cells $a\log(a/b)-a+b\le C(\sqrt a-\sqrt b)^2$,
+with zero cells omitted. On discarded cells use the log estimate above.
+Sum first at fixed design and then average as in the theorem.
+Data processing therefore bounds per-query relative entropy by the same
+orders as affinity loss (up to absolute constants).
+
+Truncate the transcript after $M$ queries and pad after termination.
+The chain rule bounds its relative entropy by the per-query bound times
+the expected truncated length under the first law. Project onto the
+event of deciding the first law by time $M$ and let $M$ increase.
+Binary relative entropy is then at least
+$(1-2\delta)\log((1-\delta)/\delta)$, proving the claim.
+Interchange the two laws for the other expectation.
+\end{proof}\uses{lem:chi,thm:low,lem:inv}
+\begin{corollary}[Threshold concentration]\label{cor:cap}
+For bit queries only, suppose $1\le H\le n$ and constrain every conditional threshold probability
+given the radius and observed past to be at most $H/n$ (fresh randomization).
+For sufficiently large $n$ and $0<\delta\le1/4$ the minimax sample order,
+for fixed budgets or worst-case expectation, is
+\[
+ \Theta\left(n^6\max(1,\sqrt n/H)\log(1/\delta)\right).
+\]
+This holds both with uniform radii and with arbitrary adaptive radius choice.
+\uses{def:model}\end{corollary}
+\begin{proof}
+The sum of bit affinity losses over the thresholds at a common radius
+is $O(n^{-11/2})$ by the median argument. Multiply by $H/n$ and
+also use the full count bound. The discarded-cell correction in the
+stopping proof is uniform and negligible under any such weighting.
+This proves the lower bound.
+
+For $H<4$ uniform design suffices up to constants. Otherwise use the
+programmable estimator with width $w=\max(\sqrt n,4n/H)$ in place of
+$\sqrt n$ in the probability kernel only. Its normalizer is at most
+$1+2w$ and at least $wn/(w+n)-1\ge w/4$: the $i$th smallest distance
+from the pivot is at most $i$, so sum $(1+i/w)^{-2}$ by integral comparison.
+This enforces the cap. The second moment is at most
+$C(w n^{3/2}+n^2+n^{5/2}/w)\le C'w n^{3/2}$.
+The range is $O(nw+n^2+n^3/w)=O(n^{5/2})$.
+Thus $\lceil A n^{11/2} w\rceil$ samples give the same Bernstein exponents
+or better, since the ratio to the second moment bound is at least
+$c A n^4$ and the sample size is at least $A n^6$. Keep the uniform
+first stage, band decoder and majority amplification unchanged.
+\end{proof}\uses{thm:up,thm:low,cor:stop}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+Corollary~\ref{cor:cap} gives the bit assertion. A full count simulates
+the unrestricted bit procedure. Theorem~\ref{thm:low} and
+Corollary~\ref{cor:stop} give the reverse bound.
+\end{proof}\proves{thm:rate}\uses{cor:cap,cor:stop,thm:low}
+
+\section{How accurately must we set the radius?}\label{sec:end}
+An independent uniform threshold must be available to the decoder.
+A threshold determined by the radius and known history can simply
+be recomputed. The physical radius need
+only be specified to logarithmically many bits. Run one constant-error
+repetition of the upper bound, using $M$ queries. Generate each
+uniform radius as before, retain it for the calculation and send the
+device the midpoint of its cell in a partition into $J$ equal cells.
+
+For a fixed fresh configuration the count can change only if the
+virtual radius falls in a cell containing one of its $n$ angles.
+This costs at most $n/J$ in probability. Couple the two experiments
+until the first changed answer. The probability of any change is
+at most $Mn/J$, so $J\ge16Mn$ suffices before confidence amplification.
+Mixing the threshold distributions within a cell preserves their
+probability cap. This controls precision at the device. It leaves
+open the bit complexity of evaluating the decoder.
+
+The proof uses the ability to move likely thresholds with the radius.
+What happens if the threshold must be uniform only after averaging
+over radii? Both margins can then be uniform while the level and the
+radius are highly dependent. The crossing argument bounds the loss
+for each fixed radius under a conditional cap. It does not settle
+the cost under these two marginal constraints.

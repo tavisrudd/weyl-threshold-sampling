@@ -1,0 +1,158 @@
+\section{Two moments and one bit}\label{sec:invert}
+\ReaderFocus{lem:inv}
+We begin with exact conditional moments. The first stage removes every
+block whose type is visible in the mean. For the remaining blocks we
+will read the sizes from the variance.
+
+\begin{lemma}[Inversion]\label{lem:inv}
+The first two count moments as functions of the radius determine the target.
+\uses{def:model}\end{lemma}\ReaderCites{arc,rains,yu,meckes,evans,wieand}
+\begin{proof}
+We recall the classical projection kernels and count formula
+\cite[Propositions~1 and~2]{meckes}. For $A_m$ use modes $e^{ia\theta}$, $0\le a<m$, on the circle with
+probability Haar measure. For $B_m,C_m,D_m$ on $[0,\pi]$ with measure
+$d\theta/\pi$ use respectively
+$\sqrt2\sin((a+1/2)\theta),\sqrt2\sin((a+1)\theta)$ and
+$\sqrt2\cos(a\theta)$ (replace the constant by $1$).
+These are orthonormal. Their squared determinant moduli give the
+densities after normalization by $m!$, by the Vandermonde formula
+(in the last three cases factor the lowest mode and use successive
+polynomials in $\cos\theta$). Expanding both determinants and integrating
+gives count generating polynomial $\det(I+(z-1)K_m)$, with $K_m$ the
+Gram matrix restricted to $[-x,x]$ or $[0,x]$ respectively. Its eigenvalues
+are in $[0,1]$, so the count has the law of a sum of independent Bernoullis.
+The trace gives the mean and $\operatorname{tr}(K_m-K_m^2)$ the variance.
+
+Write $\mu(x)=\E N(x)$. The diagonal mode squares give
+\[
+ \pi\mu'(x)=n+\sum_{\ell=1}^{2n}c_\ell\cos(\ell x),\quad
+ c_{2j-1}=-\#B_{\ge j},\qquad c_{2j}=\#D_{\ge j+1}-\#C_{\ge j}.
+\]
+Integration and orthogonality give
+$c_\ell=2\pi\ell\,\E[(N(X)-nX/\pi)\sin(\ell X)]$.
+Adjacent differences within each parity determine all $B$ multiplicities
+and signed multiplicities $\#D_{j+1}-\#C_j$ (continue by zeros).
+Absorb $D_1$ into $A_1$. Replace each matched $C_j,D_{j+1}$ by $A_{2j+1}$
+by the odd identity \cite[Theorem~1.7]{rains}.
+This cancellation also occurs in the polynomial formulation
+\cite[Section~8]{yu} and in the recovery from count marginals
+\cite[Lemma~2.2]{arc}.
+Indeed rotating the Fourier modes to $-j,\ldots,j$ splits every
+even test multiplier into those two Gram blocks, giving identical
+expectations of products of the same bounded folded test function
+over all points. Piecewise constant tests give the joint cell count
+generating functions, determining the law.
+
+Let $W(x)$ be the now known total variance from all surviving nonunitary
+blocks. The unitary variance is the arc version
+of the all-frequency trace covariance $\min(j,m)$ of Diaconis and Evans
+\cite[Theorem~2.1(b)]{evans}. See also Wieand \cite[Section~2]{wieand}
+for counts and Toeplitz determinants. Here is a direct derivation.
+Parseval applied to the arc indicator gives the unitary variance
+by summing squared matrix entries from the occupied modes to their complement.
+At displacement $\pm j$ each direction has $\min(j,m)$ such exits. Thus
+\[
+ V_m(x)=\frac{2}{\pi^2}\sum_{j\ge1}\frac{\min(j,m)}{j^2}\sin^2(jx),
+\]
+\[
+ t_j=-2\pi^2j^2\E[((N(X)-\mu(X))^2-W(X))\cos(2jX)]
+ =\sum_m a_m\min(j,m),
+\]
+where $a_m$ counts remaining unitary blocks including replacements.
+The series is absolutely convergent. Set $t_0=0$, $t_{n+1}=t_n$,
+where $t_n$ is the known remaining size. Then
+$a_j=2t_j-t_{j-1}-t_{j+1}$ for $1\le j\le n$.
+\end{proof}\uses{def:model}
+
+\emph{What a change of slope means.}
+For unitary sizes $2,2,5$ the successive values of $t_j$ are
+$0,3,6,7,8,9,9$. The first slope counts three blocks. It drops by
+two at $j=2$ and by one at $j=5$. In general, the slope of the
+linear interpolation from $j-1$ to $j$ counts blocks of size at least
+$j$. We call an occupied interior size a knot.
+
+\begin{theorem}[Upper bounds]\label{thm:up}
+For error probability $\delta\le1/4$ with $\delta>0$, bits with freely chosen thresholds after seeing each uniform radius
+suffice with $O(n^6\log(1/\delta))$ samples. Independent uniform radii and thresholds suffice
+with $O(n^{13/2}\log(1/\delta))$.
+\uses{def:model}\end{theorem}\ReaderCites{meister,plaud,luong,lau}
+\begin{proof}
+First seek error below $1/4$. Write $N=N(X)$.
+Under independent uniform thresholds $nB,n(2K-1)B$
+are unbiased conditional on the count for $N,N^2$ by telescoping.
+The first estimate is the comparison estimator of Meister and
+Nietert \cite[Section~5]{meister}, with a shift of the count by one.
+For the second, take the squared score with label zero in the random
+threshold formula of Plaud et al.\ \cite[Section~4.2]{plaud}. For
+uniform $T$ on $[0,1]$, $2n^2 T\,1_{\{N/n\ge T\}}$ has conditional
+mean $N^2$. Averaging within the cell $K=\lceil nT\rceil$ gives
+$n(2K-1)B$ exactly.
+
+\emph{Learning the mean.}
+Use $O(n^4\log(2n))$ samples for the first inversion with $nB$,
+rounding to nearest integers. Hoeffding and a union bound give failure
+below $1/16$ since the summands are bounded by $C n^2$.
+Use independent samples next, conditioning on first-stage success.
+Direct substitution in the second inversion gives summands bounded by
+$C n^4$, proving already the crude $O(n^8\log(n/\delta))$ bound with
+both stages run at error $\delta/2$.
+
+\emph{Paying only for crossings.}
+We use the idea of sampling on either side of an estimated centre as in
+Luong et al.\ \cite[Sections~2.1--2.2]{luong}. For the cost of
+nonadaptive comparisons in mean estimation see Lau and Scarlett
+\cite[Theorem~11]{lau}. Here the quantity to estimate is the
+squared deviation of a count whose mean varies with the radius.
+Once we know the mean we can predict most answers before drawing
+the sample. Subtract that prediction. Put $b=\lfloor\mu(x)\rfloor$, $f(i)=(i-\mu(x))^2$.
+Sample $K$ with probabilities $q_k$ uniform or, when programmable,
+proportional to $(1+|k-b|/\sqrt n)^{-2}$. Estimate $f(N)$ by
+\[
+ Z=f(b)+(f(K)-f(K-1))(B-1_{\{b\ge K\}})/q_K.
+\]
+This telescopes conditionally. Only the steps between $b$ and $N$
+contribute. With $D=1+|N-\mu(x)|$ there are at most $D$ steps,
+each difference bounded by $3D$. The second moment given $x,N$ is at most
+$2+C D^3$ times the maximum reciprocal probability on those steps
+(take one for an empty range). This reciprocal is $n$ or at most
+$C\sqrt n(1+D/\sqrt n)^2$ by integral comparison.
+Bernoulli concentration gives $\E[D^r\mid x]\le C_r n^{r/2}$ for
+$r=3,4,5$ by tail integration. Hence $|Z|\le Cn^{5/2}$ and
+$\E Z^2\le Cn^\beta$ with $\beta=5/2$ uniform and $2$ programmable.
+Also $0\le W\le n$.
+
+\emph{Tolerating errors between knots.}
+Using $M=\lceil A n^{4+\beta}\rceil$ draws estimate $t_j$ by the
+sample average with $Z$ substituted. For a candidate partition define
+$S=\{0,n\}\cup\{m:a_m>0\}$ and $d_j=\min_{s\in S}|s-j|$.
+Accept if every interior error against its predicted $t_j$ is at most
+$(1+d_j)/32$. At the true partition Bernstein bounds the failure at $j$ by
+\[
+ 2\exp\{-c M\min((1+d_j)^2/(j^4 n^\beta),
+                       (1+d_j)/(j^2 n^{5/2}))\}
+ \le 2\exp\{-c A(n/j)^2(1+d_j)\}.
+\]
+Assign $j$ to a closest $s$. For $j>2s$ sum a geometric tail since
+$d_j\ge j/2$. Otherwise summing on each side costs at most
+$C\exp(-c'A(n/s)^2)$, summable uniformly for $A\ge1$ since
+$\sum_{s\in S}s\le2n$. Choose $A$ for total failure below $1/16$.
+
+\emph{Uniqueness.}
+\ReaderScope{uniqueness}{Uniqueness}
+Two accepted partitions cannot differ. If their interior knots
+differ, exchange the partitions if necessary. At an interior knot $j$ missing
+from the other set let $r$ be the distance to that set. On $j-r,j,j+r$
+the other profile is affine. In the first profile the difference
+$2t_j-t_{j-r}-t_{j+r}$ is at least
+$r$ by its integer slope drop. At all three points the first distance is at most $r$ and the other at most $2r$
+by the triangle inequality. Thus both tolerances are at most $(1+2r)/32$ (endpoints exact), implying defect at most
+$8(1+2r)/32<r$. Thus the sets coincide and integer heights agree at
+the knots, hence everywhere.\ReaderScopeEnd
+
+Feasibility is polynomial by a path search
+over successive knot pairs and heights in $[0,n]$, testing bands on
+each interval using distance to its nearer endpoint and requiring strictly
+decreasing nonnegative integral slopes. Invalid first stages or no solution
+may return a fixed default. Independent repetition and majority give
+the asserted confidence by Hoeffding.
+\end{proof}\uses{lem:inv}

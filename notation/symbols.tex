@@ -1,0 +1,204 @@
+
+\ReaderSymbol{sec:invert}{n}{Total size}{Positive integer}{Known number of angles.}{}{def:model}
+\ReaderSymbol{sec:invert}{x}{Radius}{Real}{Cutoff in radians between zero and $\pi$.}{}{def:model}
+\ReaderSymbol{sec:invert}{X}{Random radius}{Real random variable}{Radius drawn uniformly on $[0,\pi]$ in the uniform design.}{}{thm:rate}
+\ReaderSymbol{sec:invert}{N(x)}{Count}{Integer}{Number of folded angles below the radius.}{}{def:model}
+\ReaderSymbol{sec:invert}{N}{Realized count}{Integer}{Count at the queried radius.}{}{def:model}
+\ReaderSymbol{sec:invert}{B}{Bit}{Indicator}{One if the count reaches the threshold.}{}{def:model}
+\ReaderSymbol{sec:invert}{\theta}{Angle}{Real}{Circle coordinate in radians, folded by absolute value when required.}{}{def:model}
+
+\ReaderSymbol{sec:invert}{m}{Block size}{Positive integer}{Number of coordinates of a single block.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{A_m}{Unitary block}{Law}{Unitary eigenangles of size $m$ before folding.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{B_m}{Half sine block}{Law}{Block with half integer sine modes.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{C_m}{Sine block}{Law}{Block with positive integer sine modes.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{D_m}{Cosine block}{Law}{Block with cosine modes including the constant.}{}{lem:inv}
+\ReaderSymbol{proof-lem:inv}{a}{Mode index}{Integer}{From zero to $m-1$.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{K_m}{Restricted Gram matrix}{Matrix}{Mode inner products over the test arc with probability measure normalization.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{z}{Generating variable}{Complex}{Argument of a count probability generating polynomial.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{\mu(x)}{Mean}{Function}{Expected count at radius $x$.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{c_\ell}{Intensity coefficient}{Integer}{Cosine coefficient in the mean derivative scaled by $\pi$.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{\ell}{Frequency}{Positive integer}{Cosine index up to twice the total size.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{j}{Index}{Integer}{Index in the parity split, the variance series or the truncated mass sequence. The truncated masses include endpoint indices zero and $n+1$.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{W(x)}{Known variance}{Function}{Total variance of unmatched nonunitary blocks.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{V_m(x)}{Unitary variance}{Function}{Arc count variance of a single unitary block.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{t_j}{Truncated mass}{Integer}{Sum of sizes capped at $j$ over the remaining unitary blocks.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{a_m}{Multiplicity}{Integer}{Number of size $m$ unitary blocks after all replacements.}{}{lem:inv}
+
+\ReaderSymbol{sec:invert}{\delta}{Error budget}{Real}{Allowed worst case error in $(0,1/4]$.}{}{thm:rate}
+
+\ReaderSymbol{proof-thm:up}{b}{Pivot}{Integer}{Floor of the conditional mean.}{}{thm:up}
+\ReaderSymbol{proof-thm:up}{f(i)}{Squared deviation}{Function}{Squared difference of integer argument and mean.}{}{thm:up}
+\ReaderSymbol{proof-thm:up}{i}{Trial count}{Integer}{Between zero and $n$.}{}{thm:up}
+\ReaderSymbol{proof-thm:up}{k}{Threshold index}{Integer}{From one to $n$.}{}{thm:up}
+\ReaderSymbol{proof-thm:up}{q_k}{Threshold mass}{Probability}{Chance of choosing level $k$ given the radius and first stage.}{}{thm:up}
+\ReaderSymbol{proof-thm:up}{Z}{Variance observation}{Real}{Telescoping estimate of the squared deviation.}{}{thm:up}
+\ReaderSymbol{proof-thm:up}{D}{Deviation scale}{Real}{Absolute count deviation plus one.}{}{thm:up}
+\ReaderSymbol{proof-thm:up}{r}{Moment order}{Integer}{Exponent for the deviation moment, three, four or five.}{}{thm:up}
+\ReaderSymbol{proof-thm:up}{\beta}{Noise exponent}{Real}{Two or five halves depending on the design.}{}{thm:up}
+\ReaderSymbol{proof-thm:up}{M}{Stage size}{Positive integer}{Second stage sample size per repetition.}{}{thm:up}
+\ReaderSymbol{proof-thm:up}{A}{Budget multiplier}{Positive real}{Sufficiently large absolute constant.}{}{thm:up}
+\ReaderSymbol{proof-thm:up}{S}{Knot set}{Finite set}{Occupied unitary sizes with both endpoints adjoined.}{}{thm:up}
+\ReaderSymbol{proof-thm:up}{s}{Knot}{Integer}{A member of the knot set.}{}{thm:up}
+\ReaderSymbol{proof-thm:up}{d_j}{Knot distance}{Integer}{Minimum distance from $j$ to a knot.}{}{thm:up}
+\ReaderSymbol{proof-thm:up}{c}{Tail constant}{Positive real}{Absolute lower constant which may change.}{}{thm:up}
+\ReaderSymbol{proof-thm:up}{C}{Bound constant}{Positive real}{Absolute upper constant which may change.}{}{thm:up}
+
+\ReaderSymbol{sec:test}{\eta}{Size fraction}{Positive real}{Sufficiently small fixed constant.}{}{def:pair}
+\ReaderSymbol{sec:test}{F}{Free size}{Integer}{Number of padding blocks of size one.}{}{def:pair}
+\ReaderSymbol{sec:test}{P}{First law}{Polynomial}{Generating function with offsets zero and three twos.}{}{def:pair}
+\ReaderSymbol{sec:test}{Q}{Second law}{Polynomial}{Generating function with offsets three ones and three.}{}{def:pair}
+\ReaderSymbol{sec:test}{P_k}{First mass}{Probability}{Coefficient of degree $k$ in $P$.}{}{def:pair}
+\ReaderSymbol{sec:test}{Q_k}{Second mass}{Probability}{Coefficient of degree $k$ in $Q$.}{}{def:pair}
+\ReaderSymbol{sec:test}{k}{Count index}{Integer}{From zero to $n$.}{}{def:pair}
+\ReaderSymbol{sec:test}{p}{Arc fraction}{Real}{Radius divided by $\pi$, reduced to $(0,1/2]$.}{}{def:pair}
+\ReaderSymbol{sec:test}{\lambda}{Mean}{Real}{Expected total count $np$.}{}{def:pair}
+\ReaderSymbol{sec:test}{D_h}{Block polynomial}{Polynomial}{Generating polynomial for a unitary block of size $h$.}{}{def:pair}
+\ReaderSymbol{sec:test}{h}{Matrix size}{Positive integer}{Number of occupied modes.}{}{def:pair}
+\ReaderSymbol{sec:test}{b_d}{Fourier coefficient}{Real}{Normalized arc integral of the mode at displacement $d$.}{}{def:pair}
+\ReaderSymbol{sec:test}{d}{Displacement}{Integer}{Signed difference of mode indices.}{}{def:pair}
+\ReaderSymbol{sec:test}{L}{Logarithmic scale}{Real}{Natural logarithm of $e+\lambda$.}{}{def:pair}
+\ReaderSymbol{sec:test}{c}{Lower constant}{Positive real}{May change and depends on the size fraction only where indicated.}{}{def:pair}
+\ReaderSymbol{sec:test}{C}{Upper constant}{Positive real}{May change and depends on the size fraction only where indicated.}{}{def:pair}
+
+\ReaderSymbol{proof-lem:small}{l}{Length}{Integer}{Number of edges of a closed walk, at least two.}{}{lem:small}
+\ReaderSymbol{proof-lem:small}{\Delta}{Forward difference}{Operator}{Value at the next index minus the present value. The index is the matrix size for traces and the frequency for modes.}{}{lem:small}
+\ReaderSymbol{proof-lem:small}{w(d)}{Edge envelope}{Function}{Arc fraction divided by one plus arc fraction times absolute displacement.}{}{lem:small}
+
+\ReaderSymbol{sec:test}{r}{Tilt}{Nonnegative real}{Radius of the coefficient inversion circle. The spectral estimate also uses the limiting case zero.}{}{lem:all}
+\ReaderSymbol{sec:test}{a}{Spectral floor}{Real}{Smallest tilted Gram factor at size $m+3$, capped by one.}{}{lem:all}
+
+\ReaderSymbol{proof-lem:all}{f_i}{Mode}{Function}{Complex exponential of integer frequency $i$ on the arc.}{}{lem:all}
+\ReaderSymbol{proof-lem:all}{T}{Tilt factor}{Real}{One plus tilt, all divided by spectral floor.}{}{lem:all}
+\ReaderSymbol{proof-lem:all}{l}{Minor size}{Integer}{Number of selected added columns.}{}{lem:all}
+\ReaderSymbol{proof-lem:all}{d}{Base term}{Complex}{Normalized determinant at the base size.}{}{lem:all}
+\ReaderSymbol{proof-lem:all}{h}{Linear term}{Complex}{First normalized column contribution.}{}{lem:all}
+\ReaderSymbol{proof-lem:all}{g}{Quadratic term}{Complex}{First difference of normalized column contributions.}{}{lem:all}
+\ReaderSymbol{proof-lem:all}{\alpha}{Half width}{Real}{Arc radius in radians.}{}{lem:all}
+\ReaderSymbol{proof-lem:all}{M}{Total maximum}{Real}{Maximum symmetrized squared polynomial modulus.}{}{lem:all}
+\ReaderSymbol{proof-lem:all}{B}{Outside maximum}{Real}{Maximum of that function outside the arc.}{}{lem:all}
+
+\ReaderSymbol{proof-lem:chi}{s}{Log tilt}{Real}{Natural logarithm of the positive tilt.}{}{lem:chi}
+\ReaderSymbol{proof-lem:chi}{t}{Phase}{Real}{Integration variable from $-\pi$ to $\pi$.}{}{lem:chi}
+\ReaderSymbol{proof-lem:chi}{v}{Tilted mean}{Real}{Expectation under the tilted first law.}{}{lem:chi}
+\ReaderSymbol{proof-lem:chi}{c_0}{Band constant}{Positive real}{Small absolute constant defining the central window.}{}{lem:chi}
+\ReaderSymbol{proof-lem:chi}{c_1}{Phase constant}{Positive real}{Small absolute constant defining the low frequency window.}{}{lem:chi}
+\ReaderSymbol{proof-lem:chi}{c_2}{Cutoff constant}{Positive real}{Small absolute fraction separating large count indices.}{}{lem:chi}
+
+\ReaderSymbol{proof-thm:low}{b}{Median}{Integer}{Least count at which the mixture distribution reaches one half.}{}{thm:low}
+\ReaderSymbol{proof-thm:low}{u}{Loss bound}{Real}{Uniform upper bound on one minus affinity per query.}{}{thm:low}
+\ReaderSymbol{proof-thm:low}{M}{Query budget}{Positive integer}{Total fixed number of observations.}{}{thm:low}
+\ReaderUse{sec:test}{sec:invert}{n}
+\ReaderSymbol{sec:test}{m}{Base size}{Integer}{Common size before adding offsets.}{$m=\lfloor\eta n\rfloor$}{def:pair}
+\ReaderUse{sec:test}{sec:invert}{x}
+\ReaderUse{sec:test}{sec:invert}{N}
+\ReaderUse{sec:test}{sec:invert}{z}
+\ReaderUse{sec:test}{sec:invert}{\delta}
+\ReaderUse{sec:test}{sec:invert}{\theta}
+\ReaderSymbol{proof-cor:stop}{A}{Tail multiplier}{Real}{Absolute constant guaranteeing discarded mass at most $n^{-40}$ outside the tiny arc case.}{}{cor:stop}
+\ReaderSymbol{proof-cor:stop}{a}{Retained first mass}{Real}{Probability of one retained observation cell under the first law.}{}{cor:stop}
+\ReaderSymbol{proof-cor:stop}{b}{Retained second mass}{Real}{Probability of the retained cell under the second law.}{}{cor:stop}
+\ReaderSymbol{proof-cor:stop}{d}{Discarded first mass}{Real}{Discarded probability from the same observed cell under the first law.}{}{cor:stop}
+\ReaderSymbol{proof-cor:stop}{e}{Discarded second mass}{Real}{Discarded probability from that cell under the second law.}{}{cor:stop}
+\ReaderSymbol{proof-cor:stop}{M}{Truncation}{Positive integer}{Number of queries allowed before truncation.}{}{cor:stop}
+\ReaderSymbol{sec:intro}{H}{Threshold concentration}{Real}{Maximum multiple of the uniform threshold probability.}{$1\le H\le n$}{thm:rate}
+\ReaderSymbol{proof-cor:cap}{w}{Width}{Positive real}{Larger of the square root of total size and four times that size divided by concentration.}{}{cor:cap}
+\ReaderSymbol{proof-cor:cap}{i}{Distance rank}{Integer}{Index in the sorted list of threshold distances from the pivot.}{}{cor:cap}
+\ReaderSymbol{proof-cor:cap}{A}{Budget multiplier}{Positive real}{Sufficiently large constant as in the original decoder.}{}{cor:cap}
+\ReaderUse{paper-start}{sec:invert}{n}
+\ReaderUse{sec:intro}{sec:invert}{n}
+\ReaderUse{sec:intro}{sec:invert}{x}
+\ReaderUse{sec:intro}{sec:invert}{X}
+\ReaderUse{sec:intro}{sec:invert}{N(x)}
+\ReaderSymbol{sec:intro}{K}{Threshold}{Integer}{Recorded comparison level between one and $n$.}{}{def:model}
+\ReaderUse{sec:intro}{sec:invert}{B}
+\ReaderUse{sec:intro}{sec:invert}{\delta}
+\ReaderSymbol{sec:intro}{m}{Block size}{Positive integer}{Number of circle coordinates in the block.}{}{def:model}
+\ReaderSymbol{sec:intro}{\alpha}{Positive root}{Integer vector}{Exponent vector in the Weyl density factor.}{}{def:model}
+\ReaderSymbol{sec:intro}{i}{Coordinate index}{Integer}{Position from one through the block size.}{}{def:model}
+\ReaderSymbol{def:model}{j}{Second coordinate}{Integer}{Larger coordinate index in a root involving two positions.}{}{def:model}
+\ReaderSymbol{sec:intro}{j}{Odd decomposition index}{Positive integer}{An odd unitary block of size $2j+1$ splits into sizes $j$ and $j+1$.}{}{sec:intro}
+\ReaderSymbol{sec:intro}{e_i}{Coordinate vector}{Vector}{Standard basis vector of the indicated index.}{}{def:model}
+\ReaderAlias{sec:intro}{e_i}{e_j}
+\ReaderSymbol{sec:intro}{z_i}{Circle coordinate}{Complex number}{Point on the unit circle at the indicated angle.}{}{def:model}
+\ReaderSymbol{sec:intro}{z^\alpha}{Root monomial}{Complex number}{Product of the circle coordinates raised to their root exponents.}{}{def:model}
+\ReaderSymbol{sec:intro}{\theta_i}{Angle}{Real number}{Signed angle of coordinate $i$ in radians.}{}{def:model}
+\ReaderSymbol{sec:intro}{c}{Exponent constant}{Positive real}{Constant in the cited lower bound for extreme angles.}{}{sec:intro}
+\ReaderSymbol{sec:intro}{A_m}{A block}{Weyl block}{Block whose positive roots are all coordinate differences in increasing index order.}{}{def:model}
+\ReaderSymbol{sec:intro}{B_m}{B block}{Weyl block}{Block whose positive roots are the paired differences and sums together with the coordinate vectors.}{}{def:model}
+\ReaderSymbol{sec:intro}{C_m}{C block}{Weyl block}{Block whose positive roots are the paired differences and sums together with twice each coordinate vector.}{}{def:model}
+\ReaderSymbol{sec:intro}{D_m}{D block}{Weyl block}{Block whose positive roots are the paired differences and sums.}{}{def:model}
+\ReaderAlias{sec:intro}{A_m}{A_1,A_n,A_{2j+1}}
+\ReaderAlias{sec:intro}{D_m}{D_1,D_{j+1}}
+\ReaderAlias{sec:intro}{C_m}{C_j}
+\ReaderSymbol{sec:intro}{e}{Exponential base}{Real number}{Base of the natural logarithm.}{}{def:model}
+\ReaderSymbol{sec:intro}{\mathrm i}{Imaginary unit}{Complex number}{Square root of minus one in the exponential.}{}{def:model}
+\ReaderAlias{sec:invert}{A_m}{A_1,A_{2j+1}}
+\ReaderAlias{sec:invert}{D_m}{D_1,D_{j+1}}
+\ReaderAlias{sec:invert}{C_m}{C_j}
+\ReaderAlias{sec:invert}{a_m}{a_j}
+\ReaderAlias{sec:invert}{t_j}{t_0,t_n,t_{n+1},t_{j-1},t_{j+1},t_{j-r},t_{j+r}}
+\ReaderAlias{sec:invert}{W(x)}{W(X),W}
+\ReaderAlias{sec:invert}{\mu(x)}{\mu(X)}
+\ReaderSymbol{sec:invert}{I}{Identity}{Matrix}{Identity of the dimension of the Gram matrix.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{i}{Imaginary unit}{Complex number}{Square root of minus one in the Fourier mode.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{d\theta}{Angular differential}{Differential}{Integration in the angle variable.}{}{lem:inv}
+\ReaderUse{sec:invert}{sec:intro}{e}
+\ReaderSymbol{proof-thm:up}{T}{Continuous threshold}{Random variable}{Uniform on the unit interval before rounding to a discrete level.}{}{thm:up}
+\ReaderAlias{proof-thm:up}{f(i)}{f}
+\ReaderAlias{proof-thm:up}{q_k}{q_K}
+\ReaderSymbol{proof-thm:up}{C_r}{Moment constant}{Positive real}{Upper bound constant depending on the moment order.}{}{thm:up}
+\ReaderSymbol{uniqueness}{r}{Knot separation}{Positive integer}{Distance from a missing knot to the nearest knot of the other partition.}{}{thm:up}
+\ReaderSymbol{sec:test}{j}{Offset or truncation index}{Integer}{In $m+j$ the offset runs from zero to three. In the figure $j$ itself is the truncation size from $m$ through $m+4$.}{}{def:pair}
+\ReaderSymbol{sec:test}{I}{Identity}{Matrix}{Identity of the dimension of the Gram matrix in the determinant.}{}{def:pair}
+\ReaderSymbol{sec:test}{K_h}{Arc Gram matrix}{Matrix}{Inner products of the first $h$ Fourier modes restricted to the arc.}{}{def:pair}
+\ReaderAlias{sec:test}{K_h}{K_m,K_{m+3}}
+\ReaderAlias{sec:test}{D_h}{D_{h-1},D_{h+1},D_m,D_{m+j}}
+\ReaderSymbol{sec:test}{R_h}{Determinant ratio}{Rational function}{Product at the two adjacent sizes divided by the square at the current size, wherever defined.}{}{sec:test}
+\ReaderAlias{sec:test}{R_h}{R_{m+1},R_{m+2}}
+\ReaderSymbol{def:pair}{a}{Row index}{Integer}{Row of the Gram matrix, from zero through $h-1$.}{}{def:pair}
+\ReaderSymbol{def:pair}{b}{Column index}{Integer}{Column of the Gram matrix, from zero through $h-1$.}{}{def:pair}
+\ReaderAlias{sec:test}{b_d}{b_0,b_{a-b}}
+\ReaderUse{sec:test}{sec:intro}{e}
+\ReaderSymbol{sec:test}{C_\eta}{Upper constant}{Positive real}{Upper bound constant allowed to depend on the size fraction.}{}{def:pair}
+\ReaderSymbol{proof-lem:all}{b}{Difference order}{Integer}{Order of the forward difference in the mode index.}{}{lem:all}
+\ReaderSymbol{proof-lem:all}{i}{Frequency index}{Integer}{Integral label of the complex exponential mode.}{}{lem:all}
+\ReaderSymbol{proof-lem:all}{d\theta}{Angular differential}{Differential}{Integration over the test arc in radians.}{}{lem:all}
+\ReaderSymbol{outside}{h}{Degree bound}{Integer}{Largest possible degree of the polynomial from the first $m+3$ modes.}{}{lem:all}
+\ReaderSymbol{proof-lem:chi}{i}{Count index}{Integer}{Exponent in a coefficient of the tilted polynomial, from zero through $n$.}{}{lem:chi}
+\ReaderSymbol{proof-lem:chi}{u}{Deviation threshold}{Nonnegative real}{Distance from the mean in the count tail bound.}{}{lem:chi}
+\ReaderUse{proof-thm:low}{sec:intro}{K}
+\ReaderSymbol{proof-thm:low}{t_{m+1}}{Truncated mass}{Integer}{Sum of the sizes capped at $m+1$ for the partition in question.}{}{lem:inv}
+\ReaderUse{sec:stop}{sec:invert}{n}
+\ReaderUse{sec:stop}{sec:invert}{\delta}
+\ReaderUse{sec:stop}{sec:intro}{H}
+\ReaderUse{sec:stop}{sec:test}{p}
+\ReaderUse{sec:stop}{sec:test}{\lambda}
+\ReaderUse{sec:stop}{sec:test}{k}
+\ReaderUse{sec:stop}{sec:test}{P_k}
+\ReaderUse{sec:stop}{sec:test}{Q_k}
+\ReaderUse{sec:stop}{sec:test}{c}
+\ReaderUse{sec:stop}{sec:test}{C}
+\ReaderUse{sec:stop}{sec:test}{h}
+\ReaderUse{sec:stop}{sec:test}{\eta}
+\ReaderSymbol{proof-cor:stop}{C_A}{Window constant}{Positive real}{Constant depending on the multiplier in the discarded-count cutoff.}{}{cor:stop}
+\ReaderUse{sec:end}{sec:invert}{n}
+\ReaderSymbol{sec:end}{M}{Queries per repetition}{Positive integer}{Number of queries in one constant-error run before majority amplification.}{}{sec:end}
+\ReaderSymbol{sec:end}{J}{Radius resolution}{Positive integer}{Number of equal cells partitioning the interval of possible radii.}{}{sec:end}
+\ReaderUse{proof-thm:up}{sec:intro}{K}
+\ReaderSymbol{sec:intro}{z_i^{\alpha_i}}{Coordinate factor}{Complex number}{Circle coordinate raised to the corresponding integer entry of the positive root.}{}{def:model}
+\ReaderSymbol{sec:intro}{BC_n}{Ambient system}{Root system}{Rank $n$ system in the cited classification of symmetrized Weyl polynomials.}{}{sec:intro}
+\ReaderSymbol{sec:invert}{\mu'(x)}{Mean derivative}{Real function}{Change in the expected count per radian at radius $x$.}{}{lem:inv}
+\ReaderAlias{sec:invert}{c_\ell}{c_{2j-1},c_{2j}}
+\ReaderSymbol{sec:invert}{B_{\ge j}}{B family above cutoff}{Block collection}{Blocks of type B with sizes at least $j$. The prefix counts them with multiplicity.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{C_{\ge j}}{C family above cutoff}{Block collection}{Blocks of type C with sizes at least $j$. The prefix counts them with multiplicity.}{}{lem:inv}
+\ReaderSymbol{sec:invert}{D_{\ge j+1}}{D family above cutoff}{Block collection}{Blocks of type D with sizes at least $j+1$. The prefix counts them with multiplicity.}{}{lem:inv}
+\ReaderAlias{sec:test}{P_k}{P_i}
+\ReaderUse{proof-lem:all}{proof-lem:small}{\Delta}
+\ReaderSymbol{proof-lem:small}{\Z}{Integers}{Set}{Integer lattice used for the vertices of closed walks.}{}{lem:small}
+\ReaderSymbol{proof-lem:chi}{\mathrm i}{Imaginary unit}{Complex number}{Square root of minus one in the circle parametrization.}{}{lem:chi}
+\ReaderSymbol{outside}{\mathrm i}{Imaginary unit}{Complex number}{Square root of minus one in the exponential multipliers.}{}{lem:all}
+\ReaderSymbol{proof-cor:stop}{c'}{Chord constant}{Positive real}{Absolute lower bound multiplier for the separation of points on the circle.}{}{cor:stop}
+\ReaderSymbol{proof-cor:cap}{C'}{Second moment constant}{Positive real}{Absolute multiplier in the simplified second moment bound.}{}{cor:cap}
+\ReaderSymbol{sec:invert}{O}{Order bound}{Asymptotic notation}{An upper bound in magnitude up to a constant factor.}{}{thm:up}
+\ReaderUse{sec:test}{sec:invert}{O}
+\ReaderUse{sec:stop}{sec:invert}{O}

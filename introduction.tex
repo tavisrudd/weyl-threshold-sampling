@@ -1,0 +1,99 @@
+\section{How much does the count tell us?}\label{sec:intro}\ReaderFocus{thm:rate}
+
+Suppose a device draws a new random matrix each time we press a button.
+We can ask for the number of eigenangles in a chosen arc. A cheaper
+device answers just one question. Are there at least five?
+We can change both the arc and the number five between draws.
+For the family below, these two devices have the same order of sample
+complexity. Even the cheaper one needs no control over the arc if its
+radius is drawn uniformly and shown to us before we set the threshold.
+
+\begin{definition}[Classical blocks and observations]\label{def:model}
+Partition a known total of $n\ge1$ coordinates into independent blocks.
+A block of size $m$ has density proportional to
+$\prod_\alpha |1-z^\alpha|^2$ against probability Haar measure on
+$m$ circles, where $z_i=e^{\mathrm i\theta_i}$,
+$\theta_i\in[-\pi,\pi]$ and $z^\alpha=\prod_i z_i^{\alpha_i}$.
+With $e_i$ the coordinate vectors, use these lists of positive roots.
+\begin{itemize}
+\item $A_m$ uses $e_i-e_j$ for $i<j$ and describes the eigenangles
+of a Haar unitary matrix of size $m$.
+\item $D_m$ uses both $e_i-e_j$ and $e_i+e_j$ for $i<j$.
+The lists for $B_m$ and $C_m$ add to this list the roots $e_i$ and
+$2e_i$, respectively, for every $i$.
+\end{itemize}
+The target is the joint law of the unordered absolute angles.
+In particular $A_1=D_1$ is a free uniform coordinate.
+
+Each query uses a fresh independent draw. At radius $x\in[0,\pi]$
+let $N(x)$ count absolute angles below $x$. A full query returns this
+count. A bit query returns $B=1_{\{N(x)\ge K\}}$ for a threshold
+$K\in\{1,\ldots,n\}$. We record both the radius and the threshold.
+The choices may use past data and independent randomness.
+\end{definition}\ReaderCites{arc,meckes}
+
+\newpage
+\begin{theorem}[Price of a threshold]\label{thm:rate}\uses{def:model}
+For sufficiently large $n$ and $0<\delta\le1/4$, the minimax number
+of full queries for exact recovery with error probability at most
+$\delta$ is of order $n^6\log(1/\delta)$.
+For bit queries fix $1\le H\le n$. Given the observed past and
+the current radius, require each threshold to have probability at most
+$H/n$. The minimax number is
+\begin{equation}\label{eq:rate}
+ \Theta\!\left(n^6\max\{1,\sqrt n/H\}\log(1/\delta)\right).
+\end{equation}
+The constants are absolute. Both statements hold for fixed budgets
+and for worst-case expected lengths of almost surely terminating procedures.
+In each case fresh independent radii $X$ uniform on $[0,\pi]$ suffice,
+and allowing adaptive radii leaves the order unchanged.
+\uses{def:model}\end{theorem}
+
+The cap concerns the distribution used to draw the threshold, before
+the answer is known. At $H=1$ every level must be equally likely.
+At $H=n$ there is no restriction. Already $H=\sqrt n$ suffices to
+match full observations. The upper bound learns where to put a band
+of roughly $\sqrt n$ likely thresholds. With uniform thresholds only
+about one query in $\sqrt n$ lands in such a band.
+
+Recording the level matters. If we forget an independent uniform
+threshold, the probability of a yes at radius $x$ is $\E N(x)/n$.
+Every partition into unitary blocks gives the same answer $x/\pi$,
+even though a single $A_n$ and $n$ free coordinates have different
+count variances for $n\ge2$.
+
+\paragraph{Which law is identifiable?}
+A block $A_{2j+1}$ has the same folded law as independent blocks
+$C_j,D_{j+1}$ for $j\ge1$. Rains gives the corresponding real-part
+decomposition~\cite[Theorem~1.7]{rains}. The same
+identity appears in the product formula of Baik and Rains
+\cite[Corollary~2.4]{baikrains} and at the level of dimension data in
+An, Yu and Yu \cite[Theorem~1.5(1)]{ayy}. Yu classifies equality of
+the symmetrized Weyl polynomials in the ambient system $BC_n$
+\cite[Proposition~8.11 and Theorem~8.13]{yu}. We will recover a
+representative of the law by applying the displayed replacement
+in reverse wherever possible. Two moments at each radius suffice,
+even though we never observe two radii on the same draw.
+
+\paragraph{Exact information and sampling.}
+For the same model, one prescribed count probability, known exactly
+at a suitable rational multiple of $\pi$, determines the law
+\cite[Theorem~1.2]{arc}. Yet there are pairs of symplectic products
+for which seeing both the smallest and the largest folded angle
+costs at least $\exp(c n^{1/4}\sqrt{\log n})/3$ draws in expectation
+at error $1/3$, even with just two candidates
+\cite[Theorem~4.1]{arc}. Theorem~\ref{thm:rate} answers the interior
+sampling question in Section~5 of that paper. The polynomial upper
+bound applies to those same symplectic examples. The matching
+polynomial lower bound uses a different pair, made of unitary blocks.
+
+\paragraph{Plan of proof.}
+The first moment identifies all blocks that cannot be absorbed into
+unitary ones. After subtracting their variances, a Fourier transform
+gives an integer concave sequence. Section~\ref{sec:invert} recovers
+its changes of slope without requiring high precision everywhere.
+Section~\ref{sec:test} constructs two partitions whose sequences
+differ by just one at two adjacent indices. The main difficulty is to
+bound the information in the \emph{entire} count at every radius.
+Section~\ref{sec:stop} converts that bound to expected sample size
+and proves the threshold interpolation.

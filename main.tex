@@ -1,0 +1,55 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\evidence}[1]{\ignorespaces}
+\input{reader-annotations}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdfsubject={Statistical identification of folded Weyl laws},
+ pdfkeywords={Weyl integration, eigenvalue counts, minimax inference, quantization}}
+\title{Recovering a Classical Weyl Law from One Bit per Sample}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A fresh sample consists of $n$ angles from independent classical Weyl
+blocks. We choose a radius and ask whether the number of angles inside
+the arc reaches a recorded threshold. How many answers determine the
+law of the unordered folded angles? At fixed error probability the
+minimax cost is of order $n^6$, even if we can request the entire count
+and choose radii adaptively. A single bit attains this order with
+uniform random radii when the threshold can depend on the radius and
+past answers. Independent uniform thresholds cost a further factor
+$\sqrt n$. We recover integer changes of slope from two count moments
+and prove the lower bound by comparing the count distributions of two
+unitary partitions at every radius.
+\end{abstract}
+\input{introduction}
+\input{inversion}
+\input{testing}
+\input{stopping}
+\input{disclosure}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

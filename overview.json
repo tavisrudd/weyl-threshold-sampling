@@ -1,0 +1,5 @@
+{
+ "context":"A device draws a fresh collection of angles. We see the radius of an arc and set a threshold. The device reports whether the count reaches it. How much would we gain by asking for the whole count?",
+ "results":[["thm:rate","The effect of the threshold cap on sample size."],["lem:inv","Two count moments identify the folded law."],["lem:chi","Two unitary partitions are hard to distinguish at every radius."]],
+ "matters":["Placing likely thresholds near the predicted count lets one bit match the sample complexity of full counts."]
+}

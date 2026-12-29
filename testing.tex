@@ -1,0 +1,260 @@
+\section{Testing two nearby partitions}\label{sec:test}
+\ReaderFocus{thm:low}
+\begin{theorem}[Matching lower bounds]\label{thm:low}
+For sufficiently large $n$ and $0<\delta\le1/4$, any fixed budget
+attaining worst case error at most $\delta$ requires
+$\Omega(n^6\log(1/\delta))$ samples even with adaptive full queries,
+and $\Omega(n^{13/2}\log(1/\delta))$ with independent uniform radii and thresholds.
+\uses{def:model}\end{theorem}
+
+\begin{definition}[Hard pair]\label{def:pair}
+For sufficiently large $n$ take $m=\lfloor\eta n\rfloor$ with a sufficiently small fixed $\eta>0$.
+Compare unitary sizes $m+j$ with offset lists
+$(0,2,2,2)$ and $(1,1,1,3)$, padding both with $F=n-4m-6$ free coordinates.
+Write $P,Q$ for their count generating polynomials and $P_k,Q_k$ for
+coefficients. By complement and rotation it suffices to consider
+$p=x/\pi\in(0,1/2]$ and $\lambda=np$ (endpoints deterministic, with zero-over-zero losses set to zero).
+Write $D_h(z)=\det(I+(z-1)K_h)$ with
+$(K_h)_{ab}=b_{a-b}$, $b_d=\sin(\pi pd)/(\pi d)$, $b_0=p$,
+$0\le a,b<h$. Thus each polynomial is the product of its four
+determinants and $(1-p+pz)^F$. Put $L=\log(e+\lambda)$.
+Constants $C,c$ may change. Subscript $\eta$ allows dependence on $\eta$.
+\uses{lem:inv}\end{definition}\ReaderInteractive{offsets}\ReaderCites{daskalakis,fw,ivanov,ban}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.4cm,y=.48cm]
+\draw[->] (-.35,0)--(4.5,0) node[right] {$j$};
+\draw[->] (0,-.25)--(0,7.5) node[right] {$t_j-4m$};
+\foreach \i/\lbl in {0/m,1/m+1,2/m+2,3/m+3,4/m+4}
+ \node[below] at (\i,-.12) {$\lbl$};
+\foreach \v in {3,4,5,6} {
+ \draw[gray!40] (0,\v)--(4,\v);
+ \node[left] at (0,\v) {$\v$};}
+\draw[very thick] (0,0)--(2,6)--(4,6);
+\draw[thick,dashed] (0,0)--(1,4)--(3,6)--(4,6);
+\foreach \x/\y in {0/0,1/3,2/6,3/6,4/6} \fill (\x,\y) circle (2pt);
+\foreach \x/\y in {1/4,2/5} \draw[fill=white] (\x,\y) circle (2.2pt);
+\draw[very thick] (5,4)--(5.7,4) node[right] {$(0,2,2,2)$};
+\draw[thick,dashed] (5,2)--(5.7,2) node[right] {$(1,1,1,3)$};
+\end{tikzpicture}
+\caption{The four large blocks alone. The two truncated masses differ
+by one at $m+1$ and $m+2$, in opposite directions. Free coordinates
+add the same constant to both curves here.}\label{fig:pair}
+\end{figure}
+
+The two offset lists agree in their sums and sums of squares.
+At a fixed radius both counts are sums of independent indicators.
+The moment matching in Daskalakis and Papadimitriou
+\cite[Theorem~3]{daskalakis} concerns power sums of the Bernoulli
+parameters. Here it is the \emph{sizes} that match through degree two.
+Even the count variances can differ, as Figure~\ref{fig:pair}
+and Lemma~\ref{lem:inv} show. Ban et al.\ \cite[Section~5]{ban}
+match nearby sizes in a lower bound for population recovery. Their
+sizes index a mixture of binomial laws. Here each block contributes
+an independent summand, so the cancellation takes place in the
+logarithm of a product.
+
+There are two reasons to use adjacent sizes. First, the log ratio
+cancels to a third finite difference. Second, all eight determinants
+can be formed from the same base by adding at most three modes.
+The first observation is useful near $z=1$, the second around a
+whole circle of coefficient extraction. Both viewpoints have classical
+precedents. Forrester and Witte \cite[Corollary~6.2]{fw} give an
+exact recurrence in the size for the unitary arc generating function.
+In fact, if $R_h=D_{h-1}D_{h+1}/D_h^2$, then $P/Q=R_{m+1}/R_{m+2}$
+where these ratios are defined. We work directly with the determinants
+to avoid division near zeros.
+Ivanov and Abanov \cite[Section~IV]{ivanov} study consecutive sizes
+for the same discrete sine kernel. We need estimates uniform even
+when the arc shrinks with the size.
+
+\begin{lemma}[Small frequencies]\label{lem:small}
+For $|z-1|\le c/L$ the log difference of the products of the four
+determinants, using logs continued from $1$, is bounded in modulus by
+$C p |z-1|^2/m^2$.
+\uses{def:pair}\end{lemma}
+\begin{proof}
+The difference is a signed third forward difference in size.
+In the trace series for the log the linear term vanishes after differencing.
+For length $l\ge2$ we show
+\[
+ |\Delta^3\operatorname{tr}K_m^l|\le C^l L^{l-2}p/m^2.
+\]
+To see why two differences expose the endpoints, embed both
+size $m+1$ intervals in the size $m+2$ interval. Their overlap has
+size $m$. The second difference counts weighted closed walks of length $l$ on
+$[0,m+1]\cap\Z$ visiting both endpoints by inclusion-exclusion and
+translation. The edge envelope is $C w(d)$ with $w(d)=p/(1+p|d|)$,
+row sum at most $CL$. A unit change costs at most $C p w(d)$ by
+differentiating the sinc function. Match walks to those on $[0,m+2]$
+avoiding $m+1$ by moving every occurrence of the right endpoint.
+Telescoping costs an extra factor $Clp$ against the envelope product.
+Mark visits to both endpoints. In each of the two connecting paths cut
+an edge of length at least $m/l$, paying $Cl/m$ each. The remaining
+chains each have one fixed vertex, so summation costs $(CL)^{l-2}$.
+For unmatched walks mark visits to $0,m+1,m+2$. Cut long edges in the
+two paths incident to zero and any edge in the third path at cost $Cp$.
+Sum the rest as before. Position and cut choices cost at most a polynomial
+in $l$, absorbed in $C^l$. Summing the log series proves the claim.
+\end{proof}\uses{def:pair}
+
+\begin{lemma}[All frequencies]\label{lem:all}
+For $|z|=r>0$ let $a$ be the minimum eigenvalue of $I+(r-1)K_{m+3}$
+capped above by one. Then $a^{-1}\le C e^{Cmp}$ and
+\[
+ \frac{|P(z)-Q(z)|}{P(r)}\le
+ C a^{-6}\left(\frac{p(1+r)}a\right)^3
+ \left(1+\frac{p(1+r)}a\right)^9
+ \left|\frac{1-p+pz}{1-p+pr}\right|^F.
+\]
+\uses{def:pair}\end{lemma}
+\begin{proof}
+On the arc with measure $d\theta/(2\pi)$ put $f_i=\exp(\sqrt{-1}\,i\theta)$
+(where the index $i$ is integral). Work in the span of the first $m+3$
+modes. Replace the Gram matrix by the sum of their rank-one operators
+over the relevant indices, preserving nonzero spectrum. Diagonalize
+the base sum for the first $m$ modes. Expand the determinant adding
+the next $j\le3$ columns. For a subset of $l$ added columns the term is
+$(z-1)^l$ times a sum over $l$ rows of squared minor moduli times the
+product of the base diagonal factors on all complementary rows, by
+multilinearity and Cauchy--Binet. Those products are bounded by
+$D_m(r)a^{-l}$. Write $T=(1+r)/a$.
+After dividing by $D_m(r)$ each group of terms of size $l\ge2$ costs $C T^l p^4$
+in total: subtract one added column from another in the minors and
+use the Gram bound, since $\|\Delta^b f_i\|\le\sqrt p(\pi p)^b$.
+The one-column term is a quadratic form of norm at most $T$.
+Its values at consecutive modes have differences of orders $b=0,1,2$
+bounded by $CTp^{1+b}$ by the product rule. Consequently
+\[
+ D_{m+j}(z)/D_m(r)=d+jh+\tbinom j2 g+O(T^3 p^3),
+ \quad |d|\le1,\quad |h|\le CTp,\quad |g|\le CTp^2 .
+\]
+The lists have equal sums and sums of squares, cancelling all terms
+through degree two in $p$ in the product expansion. More precisely
+the normalized four-factor difference is at most $C(pT)^3(1+pT)^9$:
+the one-column remainder is $O(Tp^3)$, and for $l=2,3$ the minor
+bound $CT^lp^4$ is at most $C(pT)^3$. The normalization here is
+$D_m(r)^4$. Changing to the first product at $r$ costs at most
+$a^{-6}$ by the following comparison. For $r\ge1$,
+$D_{m+j}(r)\ge D_m(r)$. For $r<1$, eigenvalue interlacing of the
+principal submatrix gives $D_{m+j}(r)\ge a^j D_m(r)$.
+This proves the product bound.
+
+\ReaderScope{outside}{Outside the arc}
+For the inverse bound it suffices to take $r=0$. With $h=m+2$ symmetrize
+the squared modulus of any nonzero polynomial of degree at most $h$
+on the circle by adding its reflection. The result is a polynomial
+in $\cos\theta$ of degree at most $h$, with maximum $M$ and maximum
+$B$ on $[\alpha,\pi]$, $\alpha=\pi p$. Rescale $[-1,\cos\alpha]$ to
+$[-1,1]$. Chebyshev comparison yields
+$M/B\le\exp(2h\operatorname{arsinh}(\tan(\alpha/2)))\le e^{2h\alpha}$:
+a violation outside the interval gives, after subtracting the
+interpolating multiple of the Chebyshev polynomial, $h$ sign changes
+inside and another root outside. The angular derivative is at most
+$ehM$ by Cauchy's estimate at radius $1/h$ (multiply by
+$e^{\pm\mathrm i h\theta}$ in the respective half planes and use
+the disk maximum principle). Thus the outside integral is at least
+$B^2/(4ehM)$, while the inside integral is at most $\alpha M$.
+The ratio of total to outside integral gives the asserted inverse bound
+by the Rayleigh quotient.\ReaderScopeEnd
+\end{proof}\uses{def:pair}
+
+\begin{lemma}[Coefficient comparison]\label{lem:chi}
+Uniformly in the radius,
+\[
+ \sum_{k=0}^n \left(1+\frac{|k-\lambda|}{\sqrt{1+\lambda}}\right)
+ \frac{(P_k-Q_k)^2}{P_k+Q_k}\le C_\eta n^{-6}.
+\]
+\uses{def:pair}\end{lemma}
+\begin{proof}
+\emph{Central coefficients.} First take large $\lambda$ and $|k-\lambda|\le c_0\lambda/L$.
+Tilt $P$ by $r=e^s$, giving probabilities $P_i r^i/P(r)$.
+For $|s|\le1$ the tilted variance is comparable to $\lambda$:
+Bernoulli means change by bounded factors and the free binomial alone
+gives the lower bound. This variance is the derivative of the tilted
+mean, so we may choose mean $k$ with
+$|s|\le C|k-\lambda|/\lambda$. The tilted mass at $k$ is at least
+$c/\sqrt\lambda$: by Chebyshev the other blocks are within $C\sqrt\lambda$
+of their tilted mean with probability at least half, and Stirling's
+bounds give this local lower bound throughout that window about the
+free binomial mean (both expected cell counts are at least $c\lambda$).
+
+On $z=r e^{\mathrm i t}$, $|t|\le\pi$, the free factor relative
+to its value at $r$ is at most $\exp(-c\lambda t^2)$ by squaring.
+For $|t|\le c_1/L$ and sufficiently small $c_0,c_1$ the small-frequency
+lemma therefore gives
+\[
+ |P(z)-Q(z)|/P(r)\le C e^{-c\lambda t^2} (p/m^2)(s^2+t^2).
+\]
+Outside this interval use the all-frequency bound $Cp^3 e^{-c\lambda t^2}$
+in the same normalization, since $a\ge\min(1,r)$.
+Fourier inversion and the tilted mass bound give
+\[
+ |P_k-Q_k|/P_k\le C(p/m^2)(s^2+\lambda^{-1})
+ +Cp^3\sqrt\lambda e^{-c\lambda/L^2}
+ \le C_\eta n^{-3}(1+(k-\lambda)^2/\lambda).
+\]
+This suffices by the bounded standardized absolute fifth moment
+from the Bernoulli Chernoff bound
+$\Pr(|N-\lambda|\ge u)\le2\exp(-cu^2/(\lambda+u))$ for either law.
+
+\emph{Tail coefficients.} Outside the large-$\lambda$ central band just treated,
+the same tail bound disposes of $k\ge c_2 n$
+for any fixed small $c_2>0$, even replacing the fraction by $P_k+Q_k$:
+the exponent is at least $c' n/\log^2(e+n)$.
+For $k<c_2 n$ tilt so $k$ is a mode, possible by log concavity
+(convolution with a Bernoulli preserves decreasing successive ratios
+by cross multiplication, and the free and arc eigenvalues are interior).
+For $k=0$ take any sufficiently small positive tilt.
+Writing $v$ for the tilted mean, variance is at most $v$, so a mode has
+mass at least $c/\sqrt{1+v}$ by Chebyshev and counting. Another
+Chebyshev bound gives $|k-v|\le C(1+v)^{3/4}$.
+Hence $v\le C(k+1)$, and $v\ge k/2$ for large $k$.
+Since $Fpr/(1-p+pr)\le v$, choosing $c_2$ small gives
+$r\le C(k+1)/\lambda$. When $\lambda<1$ this tilt can be large.
+The point of Lemma~\ref{lem:all} is that the tilt enters its product
+bound through $p(1+r)\le C(1+k+\lambda)/n$. Thus Fourier inversion,
+using the tilted mass at the mode and bounding the normalized free
+factor by one, gives uniformly
+\[
+ |P_k-Q_k|/P_k\le C n^{-3}(1+k+\lambda)^C a^{-C}.
+\]
+
+For large $\lambda$ and $k\ge\lambda/2$, $r$ is bounded below:
+if $r<1$, the four blocks contribute at most $(4m+6)p\le\lambda/8$
+and the free mean at most $2r\lambda$, whereas $v\ge\lambda/4$.
+For $k<\lambda/2$ the inverse bound costs at most $C e^{C\eta\lambda}$
+with absolute constants. Squaring the relative estimate and summing
+against $P_k$ now suffices. Indeed on $k\le2\lambda$ all polynomial
+factors including the weight are absorbed by the tail
+$2e^{-c\lambda/L^2}$ for large $\lambda$ outside the central band,
+using instead $2e^{-c\lambda}$ below $\lambda/2$ and choosing $\eta$
+small enough to absorb the extra exponential. For bounded $\lambda$
+all these factors are bounded there. Above $2\lambda$ use the summable
+polynomial times $2e^{-ck}$, with bounded inverse cost.
+\end{proof}\uses{lem:small,lem:all,lem:inv}
+
+\begin{proof}[Proof of Theorem~\ref{thm:low}]
+The two targets differ by one in $t_{m+1}$ by inversion. The coefficient comparison bounds
+one minus the Hellinger affinity $\sum_k\sqrt{P_k Q_k}$ by $C_\eta n^{-6}$.
+For a threshold, write $b$ for the least integer median of the mixture $(P+Q)/2$.
+For $K>b$ the upper tail has mixture mass at most half, so the bit
+affinity loss is bounded by a constant times
+\[
+ \frac{(\sum_{k\ge K}(P_k-Q_k))^2}{\sum_{k\ge K}(P_k+Q_k)}
+ \le\sum_{k\ge K}\frac{(P_k-Q_k)^2}{P_k+Q_k}.
+\]
+For $K\le b$ use the lower tail instead. Averaging counts index $k$
+exactly $|k-b|$ times before division by $n$.
+Since $|b-\lambda|\le\sqrt{2\lambda}$ by the mixture variance,
+loss is at most $C_\eta n^{-13/2}$ for uniform thresholds.
+
+If the per-query bound is $u$, the joint affinity for $M$ queries
+is at least $(1-u)^M$ by conditioning successively on common histories,
+including randomized design. A decision with both errors at most
+$\delta$ forces affinity at most $2\sqrt{\delta(1-\delta)}$
+by Cauchy--Schwarz on the two decision events. Taking logs proves
+the bounds since $-\log(2\sqrt{\delta(1-\delta)})$ is comparable to
+$\log(1/\delta)$ on the stated range.
+\end{proof}\proves{thm:low}\uses{lem:chi,lem:inv}

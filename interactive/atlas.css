@@ -1,0 +1,15 @@
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:1em/1.45 'STIX Two Text',Georgia,serif}
+main{max-width:32em;margin:auto;padding:.5em}
+svg{display:block;width:100%;font-size:var(--svg);fill:currentColor}
+.first{color:var(--blue)}
+.second{color:var(--rust)}
+#grid line{stroke:var(--rule)}
+#grid text{font-size:var(--svg-small);text-anchor:end}
+#cursor{stroke:var(--ochre);stroke-width:2}
+.figure-controls{display:grid;grid-template-columns:repeat(5,1fr);gap:.25em;margin-bottom:.7em}
+button{font:italic var(--fs) 'STIX Two Text',Georgia,serif;min-height:2.65em;padding:0;color:inherit;background:transparent;border:1px solid var(--rule);border-radius:.3em;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.figure-result>span{display:flex;justify-content:space-between;gap:.5em;flex-wrap:wrap;padding:.3em 0}
+.figure-result>span:last-child{border-top:1px solid var(--rule)}
