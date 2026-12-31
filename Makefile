@@ -3,5 +3,6 @@ export FORCE_SOURCE_DATE = 1
 SHELL := /bin/bash
 .PHONY: all check update
 all: check
+# toolchain/ holds only the flake files, so Nix does not copy the paper into its store.
 check update:
-	nix develop .\#manuscript-pdf --command bash build.sh $@
+	nix develop 'path:./toolchain#manuscript-pdf' --command bash build.sh $@
